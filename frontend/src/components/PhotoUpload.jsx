@@ -8,13 +8,13 @@ import LoadingOrError from './LoadingOrError'
 // Shows the request's photo with what the CNN said about it, and lets the
 // coordinator upload a new one.
 export default function PhotoUpload({ request, onSaved }) {
-  const { settings, t } = useSettings()
+  const { t } = useSettings()
   const { saving, error, save } = useSave()
   const [file, setFile] = useState(null)
 
   function handleUpload() {
     save(async () => {
-      const updated = await uploadPhoto(request.id, file, settings.name)
+      const updated = await uploadPhoto(request.id, file)
       onSaved(updated)
     })
   }

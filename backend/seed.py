@@ -7,10 +7,20 @@ To put them in a real MongoDB database, run:  python seed.py
 from datetime import timedelta
 
 from db import db
-from helpers import add_log, now
+from helpers import add_log, hash_password, now
 from routes.requests import build_request
 
-COORDINATOR = "R. Alvarez"
+# A login for trying the app. It is only added to the in-memory database.
+DEMO_USER = {
+    "email": "demo@aidflow.test",
+    "first_name": "Demo",
+    "last_name": "Coordinator",
+    "username": "demo",
+    "password": "aidflow-demo",
+}
+
+# Who made the decisions in the sample history.
+COORDINATOR = DEMO_USER["username"]
 
 SAMPLE_TEAMS = [
     {"name": "Edinburgh Boat Crew", "lead_name": "Marcus Feld", "lead_phone": "(812) 555-0107",
@@ -97,6 +107,12 @@ def add_sample_request(sample):
         add_log(doc, "assigned", COORDINATOR, sample["team"], at=when + timedelta(minutes=12))
         if sample["stage"] != "assigned":
             add_log(doc, "stage", COORDINATOR, sample["stage"], at=when + timedelta(minutes=18))
+
+
+def add_demo_user():
+    user = dict(DEMO_USER)
+    user["password_hash"] = hash_password(user.pop("password"))
+    db.users.insert_one(user)
 
 
 def add_sample_data():

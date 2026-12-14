@@ -11,13 +11,19 @@ import config
 from app import app
 from db import db
 
+TEST_USER = {"email": "tess@example.com", "first_name": "Tess", "last_name": "Tester",
+             "username": "tess", "password": "test-password"}
+
 
 @pytest.fixture
 def client(tmp_path):
-    for collection in [db.requests, db.teams, db.log]:
+    """A client with an empty database that is already logged in as TEST_USER."""
+    for collection in [db.requests, db.teams, db.log, db.users]:
         collection.delete_many({})
     config.UPLOAD_FOLDER = tmp_path
-    return app.test_client()
+    client = app.test_client()
+    client.post("/api/signup", json=TEST_USER)
+    return client
 
 
 def add_request(client, **changes):

@@ -40,7 +40,7 @@ export default function RequestTable({ requests, emptyText }) {
               <Td fontWeight="bold">{request.reference}</Td>
               <Td maxW="260px">
                 {t('need.' + request.need)}
-                <Text fontSize="xs" color="gray.500" noOfLines={1}>
+                <Text fontSize="xs" noOfLines={1}>
                   {request.details}
                 </Text>
               </Td>

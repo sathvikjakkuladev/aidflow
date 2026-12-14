@@ -33,11 +33,7 @@ export default function LogTable({ entries, showRequest }) {
               )}
               <Td whiteSpace="normal">
                 {describeLog(entry, t)}
-                {entry.note && (
-                  <Text fontSize="xs" color="gray.500">
-                    {entry.note}
-                  </Text>
-                )}
+                {entry.note && <Text fontSize="xs">{entry.note}</Text>}
               </Td>
               <Td>{entry.by}</Td>
             </Tr>

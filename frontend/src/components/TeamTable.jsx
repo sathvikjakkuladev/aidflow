@@ -24,15 +24,13 @@ export default function TeamTable({ teams, onEdit, onDelete }) {
               <Td fontWeight="bold">{team.name}</Td>
               <Td>
                 {team.lead_name}
-                <Text fontSize="xs" color="gray.500">
-                  {team.lead_phone}
-                </Text>
+                <Text fontSize="xs">{team.lead_phone}</Text>
               </Td>
               <Td>{team.town}</Td>
               <Td isNumeric>{team.members}</Td>
               <Td isNumeric>{team.open_calls}</Td>
               <Td>
-                <Badge colorScheme={team.is_active ? 'green' : 'gray'}>
+                <Badge colorScheme={team.is_active ? 'orange' : 'gray'}>
                   {team.is_active ? t('teams.onDuty') : t('teams.offDuty')}
                 </Badge>
               </Td>

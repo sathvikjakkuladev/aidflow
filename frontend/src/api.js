@@ -22,6 +22,23 @@ async function request(path, method = 'GET', body) {
   return data
 }
 
+// Accounts. getMe() gives back null when nobody is logged in.
+export function getMe() {
+  return request('/me')
+}
+
+export function signUp(fields) {
+  return request('/signup', 'POST', fields)
+}
+
+export function logIn(fields) {
+  return request('/login', 'POST', fields)
+}
+
+export function logOut() {
+  return request('/logout', 'POST')
+}
+
 // Requests
 export function getRequests(filters) {
   return request('/requests?' + new URLSearchParams(filters))
@@ -40,10 +57,9 @@ export function updateRequest(id, changes) {
   return request('/requests/' + id, 'PATCH', changes)
 }
 
-export function uploadPhoto(id, file, by) {
+export function uploadPhoto(id, file) {
   const form = new FormData()
   form.append('photo', file)
-  form.append('by', by)
   return request('/requests/' + id + '/photo', 'POST', form)
 }
 

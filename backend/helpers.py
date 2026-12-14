@@ -2,9 +2,10 @@
 
 from datetime import datetime, timezone
 
-from flask import jsonify
+from flask import jsonify, session
+from werkzeug.security import generate_password_hash
 
-from db import db
+from db import db, find_by_id
 
 
 def now():
@@ -22,13 +23,36 @@ def error(message, status=400):
     return jsonify(error=message), status
 
 
+def hash_password(password):
+    """We never save the real password, only this scrambled version of it."""
+    return generate_password_hash(password, method="pbkdf2:sha256")
+
+
+def current_user():
+    """The user who is logged in, or None. The login cookie holds their id."""
+    if "user_id" not in session:
+        return None
+    return find_by_id(db.users, session["user_id"])
+
+
+def user_to_json(user):
+    """Leaves out the password hash on purpose."""
+    return {
+        "id": str(user["_id"]),
+        "username": user["username"],
+        "first_name": user["first_name"],
+        "last_name": user["last_name"],
+        "email": user["email"],
+    }
+
+
 def add_log(aid_request, action, by, detail="", note="", at=None):
     """Saves one line of history, like "rated" with detail "2"."""
     db.log.insert_one({
         "request_id": aid_request["_id"],
         "reference": aid_request["reference"],
         "at": at or now(),
-        "by": by or "Coordinator",
+        "by": by,
         "action": action,
         "detail": detail,
         "note": note,

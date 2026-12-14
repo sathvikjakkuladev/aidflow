@@ -21,6 +21,9 @@ else:
 
 db = client["aidflow"]
 
+# MongoDB itself refuses a second account with the same username.
+db.users.create_index("username", unique=True)
+
 
 def find_by_id(collection, id_text):
     """Finds one document by the id from a URL. Returns None if there isn't one."""

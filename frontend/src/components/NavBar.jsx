@@ -12,9 +12,10 @@ const PAGES = [
   { path: '/operations', label: 'nav.operations' },
 ]
 
-// The bar at the top of every page: the app name, a button for each page and
-// a button that opens the settings.
-export default function NavBar() {
+// The bar at the top of every page: the app name, a button for each page,
+// who is logged in, and a button that opens the settings. The page buttons
+// and Log Out only show when `user` is logged in.
+export default function NavBar({ user, onLogout }) {
   const { t } = useSettings()
   const navigate = useNavigate()
   const location = useLocation()
@@ -27,25 +28,36 @@ export default function NavBar() {
         <Flex align="center" gap={3} py={3} wrap="wrap">
           <Heading size="md">AidFlow</Heading>
           {info && (
-            <Text fontSize="sm" color="gray.500">
+            <Text fontSize="sm">
               {info.event}
               {info.sample_data && ' (' + t('nav.sampleData') + ')'}
             </Text>
           )}
           <Spacer />
-          {PAGES.map((page) => (
-            <Button
-              key={page.path}
-              size="sm"
-              variant={location.pathname === page.path ? 'solid' : 'outline'}
-              onClick={() => navigate(page.path)}
-            >
-              {t(page.label)}
-            </Button>
-          ))}
+          {user &&
+            PAGES.map((page) => (
+              <Button
+                key={page.path}
+                size="sm"
+                variant={location.pathname === page.path ? 'solid' : 'outline'}
+                onClick={() => navigate(page.path)}
+              >
+                {t(page.label)}
+              </Button>
+            ))}
           <Button size="sm" variant="ghost" onClick={() => setShowSettings(!showSettings)}>
             {t('nav.settings')}
           </Button>
+          {user && (
+            <>
+              <Text fontSize="sm" fontWeight="bold">
+                {user.username}
+              </Text>
+              <Button size="sm" variant="ghost" onClick={onLogout}>
+                {t('nav.logout')}
+              </Button>
+            </>
+          )}
         </Flex>
         {showSettings && <SettingsPanel />}
       </Container>

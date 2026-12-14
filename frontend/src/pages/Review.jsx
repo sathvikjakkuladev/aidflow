@@ -17,14 +17,14 @@ import { waitingTime } from '../utils/format'
 // a team, adds a photo and marks it as on the way or resolved.
 export default function Review() {
   const { id } = useParams()
-  const { settings, t } = useSettings()
+  const { t } = useSettings()
   const { data: request, error, loading, setData: setRequest } = useApi(() => getRequest(id), [id])
   const { data: teams } = useApi(() => getTeams())
   const { saving, error: stageError, save } = useSave()
 
   function changeStage(stage) {
     save(async () => {
-      const updated = await updateRequest(id, { stage, by: settings.name })
+      const updated = await updateRequest(id, { stage })
       setRequest(updated)
     })
   }

@@ -10,7 +10,7 @@ import FormField from './FormField'
 // The form on the Review page where a coordinator picks the severity and the
 // team. The severity starts on the suggested one so agreeing is one click.
 export default function TriageForm({ request, teams, onSaved }) {
-  const { settings, t } = useSettings()
+  const { t } = useSettings()
   const { saving, error, save } = useSave()
   const { values, handleChange } = useForm({
     severity: request.severity || request.suggested_severity || '',
@@ -39,7 +39,6 @@ export default function TriageForm({ request, teams, onSaved }) {
         severity: Number(values.severity),
         reason: values.reason,
         team_id: values.team_id,
-        by: settings.name,
       })
       onSaved(updated)
     })

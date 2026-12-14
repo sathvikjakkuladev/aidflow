@@ -23,6 +23,7 @@ by screen, and each screen has its own files in the frontend and the backend:
 
 | Screen | Owner | Frontend files | Backend files |
 | --- | --- | --- | --- |
+| Log In / Sign Up | Partner B | `pages/Login.jsx`, `pages/SignUp.jsx`, `PasswordInput`, `SwitchFormButton` | `routes/auth.py` |
 | Sorting Queue | Partner A | `pages/Queue.jsx`, `QueueFilters`, `RequestTable`, `RequestForm` | `routes/requests.py` (list and create) |
 | Request Review | Partner A | `pages/Review.jsx`, `TriageForm`, `PhotoUpload`, `LogTable` | `routes/requests.py` (update and photo), `triage.py`, `damage_model.py` |
 | Assign Teams | Partner B | `pages/Teams.jsx`, `TeamTable`, `TeamForm` | `routes/teams.py` |

@@ -2,7 +2,8 @@
 
 import io
 
-from tests.conftest import add_request, add_team
+from app import app
+from tests.conftest import TEST_USER, add_request, add_team
 from triage import suggest_severity
 
 
@@ -16,6 +17,38 @@ def test_suggestions_from_words():
 def test_photo_only_makes_a_suggestion_more_urgent():
     assert suggest_severity("debris", "Garage fell in.", 1, "severe") == (2, [], "photo")
     assert suggest_severity("medical", "He has chest pain.", 1, "little_or_none")[0] == 1
+
+
+def test_sign_up_logs_you_in_and_hides_the_password(client):
+    me = client.get("/api/me").json
+    assert me["username"] == "tess" and me["first_name"] == "Tess"
+    assert "password" not in me and "password_hash" not in me
+
+
+def test_sign_up_checks_the_form(client):
+    taken = client.post("/api/signup", json=TEST_USER)
+    assert taken.json["error"] == "That username is taken."
+    short = dict(TEST_USER, username="newperson", password="short")
+    assert client.post("/api/signup", json=short).status_code == 400
+
+
+def test_log_out_and_log_in(client):
+    client.post("/api/logout")
+    assert client.get("/api/me").json is None
+    assert client.get("/api/requests").status_code == 401
+
+    wrong = {"username": "tess", "password": "not-the-password"}
+    assert client.post("/api/login", json=wrong).status_code == 401
+    right = {"username": "Tess", "password": TEST_USER["password"]}
+    assert client.post("/api/login", json=right).json["username"] == "tess"
+    assert client.get("/api/requests").status_code == 200
+
+
+def test_routes_need_a_login(client):
+    stranger = app.test_client()
+    assert stranger.get("/api/teams").status_code == 401
+    assert stranger.post("/api/teams", json={"name": "X", "town": "Y", "members": 2}).status_code == 401
+    assert stranger.get("/api/info").status_code == 200
 
 
 def test_new_request_gets_a_reference_and_suggestion(client):
@@ -45,9 +78,9 @@ def test_queue_is_sorted_and_filtered(client):
 def test_changing_the_suggestion_needs_a_reason(client):
     url = "/api/requests/" + add_request(client)["id"]
     assert client.patch(url, json={"severity": 1}).status_code == 400
-    saved = client.patch(url, json={"severity": 1, "reason": "Ceiling fell in.", "by": "Sam"}).json
+    saved = client.patch(url, json={"severity": 1, "reason": "Ceiling fell in."}).json
     assert saved["severity"] == 1
-    assert saved["history"][0]["action"] == "rated" and saved["history"][0]["by"] == "Sam"
+    assert saved["history"][0]["action"] == "rated" and saved["history"][0]["by"] == "tess"
 
 
 def test_rate_assign_and_resolve(client):

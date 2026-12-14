@@ -20,13 +20,13 @@ const EMPTY_FORM = {
 // The form for logging a request that came in by phone. Calls onSaved with
 // the new request after the server has saved it.
 export default function RequestForm({ onSaved, onCancel }) {
-  const { settings, t } = useSettings()
+  const { t } = useSettings()
   const { values, handleChange } = useForm(EMPTY_FORM)
   const { saving, error, save } = useSave()
 
   function handleSubmit() {
     save(async () => {
-      const created = await createRequest({ ...values, people: Number(values.people), by: settings.name })
+      const created = await createRequest({ ...values, people: Number(values.people) })
       onSaved(created)
     })
   }

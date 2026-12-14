@@ -3,7 +3,7 @@
 import re
 from uuid import uuid4
 
-from flask import Blueprint, jsonify, request, send_from_directory
+from flask import Blueprint, g, jsonify, request, send_from_directory
 
 import config
 import damage_model
@@ -107,7 +107,7 @@ def create_request():
         return error(problem)
     doc = build_request(body)
     db.requests.insert_one(doc)
-    add_log(doc, "created", body.get("by"))
+    add_log(doc, "created", g.user["username"])
     return jsonify(full_request(doc)), 201
 
 
@@ -196,7 +196,7 @@ def update_request(request_id):
 
     db.requests.replace_one({"_id": doc["_id"]}, doc)
     for action, detail, note in logs:
-        add_log(doc, action, body.get("by"), detail, note)
+        add_log(doc, action, g.user["username"], detail, note)
     return jsonify(full_request(doc))
 
 
@@ -226,7 +226,7 @@ def upload_photo(request_id):
             doc["priority"] = level
 
     db.requests.replace_one({"_id": doc["_id"]}, doc)
-    add_log(doc, "photo", request.form.get("by"), doc["damage_label"] or "")
+    add_log(doc, "photo", g.user["username"], doc["damage_label"] or "")
     return jsonify(full_request(doc))
 
 

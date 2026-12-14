@@ -3,13 +3,13 @@ import { useColorMode } from '@chakra-ui/react'
 import en from '../translations/en'
 import es from '../translations/es'
 
-// The settings that apply to the whole website: dark mode, language and the
-// coordinator's name. They are kept in a React context so any component can
+// The settings that apply to the whole website: dark mode and language.
+// They are kept in a React context so any component can
 // read them, and in localStorage so they are still there next time.
 
 const SettingsContext = createContext()
 const STORAGE_KEY = 'aidflow-settings'
-const DEFAULT_SETTINGS = { darkMode: false, language: 'en', name: '' }
+const DEFAULT_SETTINGS = { darkMode: false, language: 'en' }
 const TRANSLATIONS = { en, es }
 
 function loadSettings() {

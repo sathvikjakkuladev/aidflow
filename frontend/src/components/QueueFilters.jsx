@@ -44,10 +44,10 @@ export default function QueueFilters({
       <Input
         value={searchText}
         onChange={(event) => onSearchText(event.target.value)}
-        placeholder={t('filter.search')}
+        aria-label={t('filter.search')}
         w="200px"
       />
-      <Button type="submit">{t('filter.searchButton')}</Button>
+      <Button type="submit">{t('filter.search')}</Button>
       <Button variant="outline" onClick={onClear}>
         {t('filter.clear')}
       </Button>
