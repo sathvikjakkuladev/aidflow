@@ -16,6 +16,11 @@ async function request(path, method = 'GET', body) {
 
   const response = await fetch(API_URL + path, options)
   const data = await response.json()
+  // 401 means the login ran out, so go back to the Log In page.
+  // (Except on the Log In form itself, where 401 means a wrong password.)
+  if (response.status === 401 && path !== '/login') {
+    window.location.assign('/login')
+  }
   if (!response.ok) {
     throw new Error(data.error)
   }
@@ -84,11 +89,7 @@ export function deleteTeam(id) {
   return request('/teams/' + id, 'DELETE')
 }
 
-// Operations screen and the nav bar
+// Operations screen
 export function getStats() {
   return request('/stats')
-}
-
-export function getInfo() {
-  return request('/info')
 }

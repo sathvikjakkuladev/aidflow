@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Box, Button, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react'
 import { getRequest, getTeams, updateRequest } from '../api'
 import InfoTable from '../components/InfoTable'
@@ -17,12 +17,17 @@ import { waitingTime } from '../utils/format'
 // a team, adds a photo and marks it as on the way or resolved.
 export default function Review() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const { t } = useSettings()
   const { data: request, error, loading, setData: setRequest } = useApi(() => getRequest(id), [id])
   const { data: teams } = useApi(() => getTeams())
   const { saving, error: stageError, save } = useSave()
 
   function changeStage(stage) {
+    // Resolving can't be undone, so ask first.
+    if (stage === 'done' && !window.confirm(t('review.confirmResolve', { reference: request.reference }))) {
+      return
+    }
     save(async () => {
       const updated = await updateRequest(id, { stage })
       setRequest(updated)
@@ -49,11 +54,16 @@ export default function Review() {
   return (
     <>
       <PageTitle>{t('review.title', { reference: request.reference })}</PageTitle>
+      <Flex justify="center" mb={6}>
+        <Button variant="outline" onClick={() => navigate('/queue')}>
+          {t('review.back')}
+        </Button>
+      </Flex>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10} mb={8}>
         <Box>
           <InfoTable title={t('review.details')} rows={details} />
           <Text mt={4}>{request.details}</Text>
-          <PhotoUpload request={request} onSaved={setRequest} />
+          <PhotoUpload request={request} canUpload={!isDone} onSaved={setRequest} />
         </Box>
         <Box>
           {isDone ? (

@@ -5,16 +5,22 @@ import { useSettings } from '../context/SettingsContext'
 import { useSave } from '../hooks/useSave'
 import LoadingOrError from './LoadingOrError'
 
-// Shows the request's photo with what the CNN said about it, and lets the
-// coordinator upload a new one.
-export default function PhotoUpload({ request, onSaved }) {
+// Shows the request's photo with what the CNN said about it. If `canUpload`
+// is true the coordinator can also upload a new one.
+export default function PhotoUpload({ request, canUpload, onSaved }) {
   const { t } = useSettings()
   const { saving, error, save } = useSave()
   const [file, setFile] = useState(null)
 
+  // Counts the uploads. Using it as the input's `key` gives us a fresh, empty
+  // file box after each one, because a file input can't be cleared any other way.
+  const [uploads, setUploads] = useState(0)
+
   function handleUpload() {
     save(async () => {
       const updated = await uploadPhoto(request.id, file)
+      setFile(null)
+      setUploads(uploads + 1)
       onSaved(updated)
     })
   }
@@ -35,25 +41,32 @@ export default function PhotoUpload({ request, onSaved }) {
       <Heading size="sm" mb={2}>
         {t('photo.title')}
       </Heading>
-      {request.photo && (
+      {request.photo ? (
         <>
           <Image src={photoUrl(request.photo)} alt={t('photo.title')} maxH="220px" borderRadius="md" />
           <Text fontSize="sm" my={2}>
             {damageText()}
           </Text>
         </>
+      ) : (
+        <Text fontSize="sm" mb={2}>
+          {t('photo.none')}
+        </Text>
       )}
-      <Flex gap={2}>
-        <Input
-          type="file"
-          accept="image/jpeg,image/png"
-          p={1}
-          onChange={(event) => setFile(event.target.files[0])}
-        />
-        <Button onClick={handleUpload} isDisabled={!file || saving} flexShrink={0}>
-          {saving ? t('common.saving') : t('photo.upload')}
-        </Button>
-      </Flex>
+      {canUpload && (
+        <Flex gap={2}>
+          <Input
+            key={uploads}
+            type="file"
+            accept="image/jpeg,image/png"
+            p={1}
+            onChange={(event) => setFile(event.target.files[0])}
+          />
+          <Button onClick={handleUpload} isDisabled={!file || saving} flexShrink={0}>
+            {saving ? t('common.saving') : t('photo.upload')}
+          </Button>
+        </Flex>
+      )}
       <LoadingOrError error={error} />
     </Box>
   )

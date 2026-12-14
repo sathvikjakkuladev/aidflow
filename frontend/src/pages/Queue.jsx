@@ -22,8 +22,8 @@ export default function Queue() {
   const [searchText, setSearchText] = useState('')
   const [showForm, setShowForm] = useState(false)
 
-  // Loads again every time a filter changes.
-  const { data, error, loading, reload } = useApi(() => getRequests(filters), [filters])
+  // Loads again every time a filter changes, and every 15 seconds.
+  const { data, error, loading, reload } = useApi(() => getRequests(filters), [filters], 15)
 
   function clearFilters() {
     setFilters(NO_FILTERS)
@@ -61,7 +61,9 @@ export default function Queue() {
       {data && (
         <>
           <Text fontSize="sm" mb={2}>
-            {t('queue.showing', { shown: data.items.length, total: data.total_open })}
+            {filters.view === 'resolved'
+              ? t('queue.showingResolved', { shown: data.items.length })
+              : t('queue.showing', { shown: data.items.length, total: data.total_open })}
           </Text>
           <RequestTable requests={data.items} emptyText={t('queue.empty')} />
         </>

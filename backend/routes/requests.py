@@ -74,8 +74,11 @@ def full_request(doc):
 @bp.get("/api/requests")
 def list_requests():
     """The sorting queue. Can be filtered with ?view= &need= &town= &q="""
-    query = {"stage": {"$in": OPEN_STAGES}}
     view = request.args.get("view")
+    if view == "resolved":
+        query = {"stage": "done"}
+    else:
+        query = {"stage": {"$in": OPEN_STAGES}}
     if view == "unrated":
         query["severity"] = None
     if view == "unassigned":
@@ -87,7 +90,8 @@ def list_requests():
     search = request.args.get("q", "").strip()
     if search:
         pattern = {"$regex": re.escape(search), "$options": "i"}
-        query["$or"] = [{"reference": pattern}, {"details": pattern}, {"street": pattern}]
+        fields = ["reference", "details", "street", "requester_name"]
+        query["$or"] = [{field: pattern} for field in fields]
 
     # Most urgent first. Inside one severity, whoever has waited longest.
     found = db.requests.find(query).sort([("priority", 1), ("submitted_at", 1)])
@@ -206,6 +210,8 @@ def upload_photo(request_id):
     doc = find_by_id(db.requests, request_id)
     if doc is None:
         return error("No such request.", 404)
+    if doc["stage"] == "done":
+        return error("This request is resolved and can't be changed.")
     photo = request.files.get("photo")
     if photo is None or photo.mimetype not in PHOTO_TYPES:
         return error("Choose a JPEG or PNG photo.")

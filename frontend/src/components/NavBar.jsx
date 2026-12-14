@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Box, Button, Container, Flex, Heading, Spacer, Text } from '@chakra-ui/react'
-import { getInfo } from '../api'
 import { useSettings } from '../context/SettingsContext'
-import { useApi } from '../hooks/useApi'
 import SettingsPanel from './SettingsPanel'
 
 const PAGES = [
@@ -20,19 +18,12 @@ export default function NavBar({ user, onLogout }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [showSettings, setShowSettings] = useState(false)
-  const { data: info } = useApi(() => getInfo())
 
   return (
     <Box borderBottomWidth="1px">
       <Container maxW="1200px">
         <Flex align="center" gap={3} py={3} wrap="wrap">
           <Heading size="md">AidFlow</Heading>
-          {info && (
-            <Text fontSize="sm">
-              {info.event}
-              {info.sample_data && ' (' + t('nav.sampleData') + ')'}
-            </Text>
-          )}
           <Spacer />
           {user &&
             PAGES.map((page) => (

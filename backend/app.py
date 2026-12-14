@@ -25,7 +25,7 @@ app.register_blueprint(teams.bp)
 app.register_blueprint(stats.bp)
 
 # The only routes that work without being logged in.
-OPEN_ROUTES = ["/api/signup", "/api/login", "/api/logout", "/api/me", "/api/info"]
+OPEN_ROUTES = ["/api/signup", "/api/login", "/api/logout", "/api/me"]
 
 
 @app.before_request

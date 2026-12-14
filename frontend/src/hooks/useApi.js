@@ -6,7 +6,9 @@ import { useEffect, useState } from 'react'
 //   const { data, error, loading, reload, setData } = useApi(() => getTeams())
 //
 // Put values in `deps` to load again when they change (like the filters).
-export function useApi(loadData, deps = []) {
+// Give `refreshSeconds` to also load again every few seconds, so the page
+// shows what other coordinators are doing.
+export function useApi(loadData, deps = [], refreshSeconds = 0) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -24,6 +26,10 @@ export function useApi(loadData, deps = []) {
 
   useEffect(() => {
     load()
+    if (refreshSeconds > 0) {
+      const timer = setInterval(load, refreshSeconds * 1000)
+      return () => clearInterval(timer) // stop when the page closes
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 

@@ -48,7 +48,7 @@ def test_routes_need_a_login(client):
     stranger = app.test_client()
     assert stranger.get("/api/teams").status_code == 401
     assert stranger.post("/api/teams", json={"name": "X", "town": "Y", "members": 2}).status_code == 401
-    assert stranger.get("/api/info").status_code == 200
+    assert stranger.get("/api/me").status_code == 200
 
 
 def test_new_request_gets_a_reference_and_suggestion(client):
@@ -73,6 +73,7 @@ def test_queue_is_sorted_and_filtered(client):
     assert queue["items"][0]["id"] == urgent["id"]
     assert len(client.get("/api/requests?town=Edinburgh").json["items"]) == 1
     assert len(client.get("/api/requests?q=fence").json["items"]) == 1
+    assert client.get("/api/requests?view=resolved").json["items"] == []
 
 
 def test_changing_the_suggestion_needs_a_reason(client):
@@ -95,6 +96,7 @@ def test_rate_assign_and_resolve(client):
     assert client.patch(url, json={"stage": "done"}).json["stage"] == "done"
     assert client.patch(url, json={"severity": 2, "reason": "x"}).status_code == 400
     assert client.get("/api/requests").json["total_open"] == 0
+    assert len(client.get("/api/requests?view=resolved").json["items"]) == 1
 
 
 def test_removing_the_team_sends_it_back_to_new(client):

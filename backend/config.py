@@ -10,7 +10,6 @@ load_dotenv(BACKEND_FOLDER / ".env")
 
 # Leave MONGO_URI empty to run without a MongoDB account (see db.py).
 MONGO_URI = os.environ.get("MONGO_URI", "")
-EVENT_NAME = os.environ.get("EVENT_NAME", "Flood Response, Johnson County, IN")
 PORT = int(os.environ.get("PORT", 5001))
 
 # Flask uses this to sign the login cookie so nobody can fake one.

@@ -16,7 +16,7 @@ You have to log in first. After that there are four main screens.
 | Screen | URL | What you do there | API calls it makes |
 | --- | --- | --- | --- |
 | Log In / Sign Up | `/login`, `/signup` | Log in, or make a new coordinator account. | `GET /api/me`, `POST /api/login`, `POST /api/signup`, `POST /api/logout` |
-| Sorting Queue | `/queue` | See every open request, most urgent first. Filter, search, or log a new request. | `GET /api/requests`, `POST /api/requests` |
+| Sorting Queue | `/queue` | See every open request, most urgent first. Filter, search, look at resolved ones, or log a new request. | `GET /api/requests`, `POST /api/requests` |
 | Request Review | `/review/<id>` | Set the severity, assign a team, upload a photo, mark it resolved, read its history. | `GET /api/requests/<id>`, `PATCH /api/requests/<id>`, `POST /api/requests/<id>/photo`, `GET /api/teams` |
 | Assign Teams | `/teams` | Add, edit and remove volunteer teams, and see how many calls each one has. | `GET`, `POST`, `PUT`, `DELETE /api/teams` |
 | Operations | `/operations` | See counts by stage, severity and need, who has waited longest, and the decision log. | `GET /api/stats` |
@@ -121,7 +121,8 @@ document for every line of history).
 2. The backend puts the user's id in Flask's `session`. That is a cookie signed with `SECRET_KEY`, so the browser can't change it.
 3. The browser sends the cookie with every request. `require_login()` in `app.py` runs before every route and answers 401 "Log in first." if there is no user.
 4. When the React app opens, `App.jsx` asks `GET /api/me`. If the answer is `null` it only shows the Log In and Sign Up pages.
-5. The history uses the logged-in username, so nobody can type in someone else's name.
+5. If the login runs out while you are using the app, `api.js` sees the 401 and sends you back to Log In.
+6. The history uses the logged-in username, so nobody can type in someone else's name.
 
 ### The API
 
@@ -131,7 +132,7 @@ document for every line of history).
 | POST | `/api/login` | Log in with `username` and `password` |
 | POST | `/api/logout` | Log out |
 | GET | `/api/me` | The logged-in user, or `null` |
-| GET | `/api/requests` | Open requests, sorted. Optional `?view=unrated` or `unassigned`, `&need=`, `&town=`, `&q=` |
+| GET | `/api/requests` | Open requests, sorted. Optional `?view=unrated`, `unassigned` or `resolved`, `&need=`, `&town=`, `&q=` |
 | POST | `/api/requests` | Log a new request |
 | GET | `/api/requests/<id>` | One request with its history |
 | PATCH | `/api/requests/<id>` | Change `severity` (+ `reason`), `team_id` and/or `stage` |
@@ -142,10 +143,9 @@ document for every line of history).
 | PUT | `/api/teams/<id>` | Edit a team |
 | DELETE | `/api/teams/<id>` | Remove a team |
 | GET | `/api/stats` | Counts, longest waiting, decision log |
-| GET | `/api/info` | Event name, and whether sample data and the CNN are in use |
 
-Every route below `/api/me` in the table needs you to be logged in, except
-`/api/info`. When something is wrong the API answers with a 400, 401 or 404 and
+Every route below `/api/me` in the table needs you to be logged in. When
+something is wrong the API answers with a 400, 401 or 404 and
 `{"error": "a message a person can read"}`. The frontend shows that message.
 
 ### The rules
@@ -153,7 +153,7 @@ Every route below `/api/me` in the table needs you to be logged in, except
 - Severity goes from **S1 Critical** to **S4 Low**. The app only *suggests* one. A coordinator always decides.
 - If the coordinator picks something different from the suggestion, they have to give a reason.
 - A request has to be rated before a team can be assigned, and the team has to be on duty.
-- Stages go New -> Assigned -> Help on the way -> Resolved. A resolved request can't be changed.
+- Stages go New -> Assigned -> Help on the way -> Resolved. A resolved request can't be changed, so the app asks "are you sure?" first.
 - A team with open calls can't be removed or taken off duty.
 
 ### How the suggestion works
@@ -177,7 +177,7 @@ frontend/src/
   context/
     SettingsContext.jsx   dark mode and language (useContext + localStorage)
   hooks/
-    useApi.js       loads data when a page opens (useEffect + useState)
+    useApi.js       loads data when a page opens, and again every few seconds if asked (useEffect + useState)
     useSave.js      sends a change and keeps track of "saving" and errors
     useForm.js      keeps the values of a form in one object
   components/       pieces used by the pages (see below)
@@ -193,7 +193,7 @@ We tried not to write anything twice:
 - **`RequestTable`** is on both the Queue and Operations pages.
 - **`LogTable`** is the history on the Review page and the decision log on Operations.
 - **`InfoTable`** is the details list on Review and all three count tables on Operations.
-- **`useApi`** means no page writes its own loading and error code.
+- **`useApi`** means no page writes its own loading and error code. The Queue and Operations pages also use it to reload every 15 seconds, so two coordinators see each other's changes.
 
 ### Settings
 
@@ -231,6 +231,5 @@ cd frontend && npm run format         # Prettier
 
 - Every account is a coordinator. There are no roles, no password reset, and the email isn't checked.
 - If the backend restarts while you are using the in-memory database, your account is gone and you have to log in again.
-- The pages don't update by themselves. Use the Refresh button.
 - The suggestion only knows English words.
 - Photo scoring has not been tested on this computer because we don't have the weights file here.

@@ -1,12 +1,13 @@
-import { Box, Button, Flex, Stack } from '@chakra-ui/react'
+import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 import LoadingOrError from './LoadingOrError'
 import PageTitle from './PageTitle'
 
 // The layout all our forms share: a centered column with a title, the fields
 // (passed in as children), an error message and the SUBMIT button.
-// The Cancel button only shows if onCancel is given.
-export default function FormBox({ title, error, saving, onSubmit, onCancel, children }) {
+// The Cancel button only shows if onCancel is given, and "Saved." only shows
+// if `saved` is given (for forms that stay open after saving).
+export default function FormBox({ title, error, saving, saved, onSubmit, onCancel, children }) {
   const { t } = useSettings()
 
   function handleSubmit(event) {
@@ -30,6 +31,11 @@ export default function FormBox({ title, error, saving, onSubmit, onCancel, chil
             </Button>
           )}
         </Flex>
+        {saved && (
+          <Text textAlign="center" fontWeight="bold">
+            {t('common.saved')}
+          </Text>
+        )}
       </Stack>
     </Box>
   )

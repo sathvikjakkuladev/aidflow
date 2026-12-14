@@ -4,12 +4,12 @@ export default {
   'common.saving': 'Guardando...',
   'common.cancel': 'Cancelar',
   'common.refresh': 'Actualizar',
+  'common.saved': 'Guardado.',
 
   'nav.queue': 'Cola',
   'nav.teams': 'Equipos',
   'nav.operations': 'Operaciones',
   'nav.settings': 'Ajustes',
-  'nav.sampleData': 'datos de ejemplo',
   'nav.logout': 'Salir',
 
   'login.title': 'Iniciar sesión',
@@ -70,11 +70,13 @@ export default {
   'queue.title': 'Cola de clasificación',
   'queue.logRequest': 'Registrar solicitud',
   'queue.showing': 'Mostrando {shown} de {total} solicitudes abiertas',
+  'queue.showingResolved': 'Mostrando {shown} solicitudes resueltas',
   'queue.empty': 'No hay solicitudes para mostrar.',
 
   'filter.all': 'Todas las abiertas',
   'filter.unrated': 'Sin calificar',
   'filter.unassigned': 'Sin equipo',
+  'filter.resolved': 'Resueltas',
   'filter.allNeeds': 'Todas las necesidades',
   'filter.allTowns': 'Todas las localidades',
   'filter.search': 'Buscar',
@@ -88,7 +90,9 @@ export default {
   'review.title': 'Solicitud {reference}',
   'review.details': 'Detalles',
   'review.history': 'Historial',
+  'review.back': 'Volver a la cola',
   'review.markResolved': 'Marcar resuelta',
+  'review.confirmResolve': '¿Marcar {reference} como resuelta? No se puede deshacer.',
   'review.resolved': 'Esta solicitud está resuelta.',
 
   'triage.title': 'Calificar y asignar',
@@ -102,6 +106,7 @@ export default {
 
   'photo.title': 'Foto',
   'photo.upload': 'Subir',
+  'photo.none': 'No se añadió ninguna foto.',
   'photo.notScored': 'El modelo de daños no ha evaluado esta foto.',
   'photo.damage': 'Daño: {label} ({percent}% de confianza)',
 

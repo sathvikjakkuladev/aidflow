@@ -1,10 +1,8 @@
-"""Routes for the Operations screen, plus basic info about the server."""
+"""The route for the Operations screen."""
 
 from flask import Blueprint, jsonify
 
-import config
-import damage_model
-from db import USING_SAMPLE_DATA, count_by, db
+from db import count_by, db
 from helpers import log_to_json, request_to_json, team_names
 from routes.requests import NEEDS, OPEN_STAGES, STAGES
 
@@ -37,12 +35,3 @@ def stats():
         log=[log_to_json(entry) for entry in decisions],
     )
 
-
-@bp.get("/api/info")
-def info():
-    """Things the top of the page shows: the event name and what the server is using."""
-    return jsonify(
-        event=config.EVENT_NAME,
-        sample_data=USING_SAMPLE_DATA,
-        model_ready=damage_model.load_model(),
-    )

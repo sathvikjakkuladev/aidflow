@@ -13,7 +13,7 @@ import { useApi } from '../hooks/useApi'
 // every decision the coordinators have made.
 export default function Operations() {
   const { t } = useSettings()
-  const { data: stats, error, loading, reload } = useApi(() => getStats())
+  const { data: stats, error, loading, reload } = useApi(() => getStats(), [], 15)
 
   if (!stats) {
     return <LoadingOrError loading={loading} error={error} />

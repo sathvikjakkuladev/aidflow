@@ -26,6 +26,7 @@ export default function QueueFilters({
         <option value="">{t('filter.all')}</option>
         <option value="unrated">{t('filter.unrated')}</option>
         <option value="unassigned">{t('filter.unassigned')}</option>
+        <option value="resolved">{t('filter.resolved')}</option>
       </Select>
       <Select name="need" value={filters.need} onChange={onChange} w="auto">
         <option value="">{t('filter.allNeeds')}</option>

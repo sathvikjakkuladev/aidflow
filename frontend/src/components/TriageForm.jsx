@@ -11,8 +11,8 @@ import FormField from './FormField'
 // team. The severity starts on the suggested one so agreeing is one click.
 export default function TriageForm({ request, teams, onSaved }) {
   const { t } = useSettings()
-  const { saving, error, save } = useSave()
-  const { values, handleChange } = useForm({
+  const { saving, saved, error, save } = useSave()
+  const { values, handleChange, setValues } = useForm({
     severity: request.severity || request.suggested_severity || '',
     reason: '',
     team_id: request.team_id,
@@ -40,12 +40,13 @@ export default function TriageForm({ request, teams, onSaved }) {
         reason: values.reason,
         team_id: values.team_id,
       })
+      setValues({ ...values, reason: '' })
       onSaved(updated)
     })
   }
 
   return (
-    <FormBox title={t('triage.title')} error={error} saving={saving} onSubmit={handleSubmit}>
+    <FormBox title={t('triage.title')} error={error} saving={saving} saved={saved} onSubmit={handleSubmit}>
       <FormField label={t('table.severity')} hint={suggestionHint()} isRequired>
         <Select
           name="severity"

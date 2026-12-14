@@ -5,12 +5,12 @@ export default {
   'common.saving': 'Saving...',
   'common.cancel': 'Cancel',
   'common.refresh': 'Refresh',
+  'common.saved': 'Saved.',
 
   'nav.queue': 'Queue',
   'nav.teams': 'Teams',
   'nav.operations': 'Operations',
   'nav.settings': 'Settings',
-  'nav.sampleData': 'sample data',
   'nav.logout': 'Log out',
 
   'login.title': 'Log In',
@@ -71,11 +71,13 @@ export default {
   'queue.title': 'Sorting Queue',
   'queue.logRequest': 'Log a request',
   'queue.showing': 'Showing {shown} of {total} open requests',
+  'queue.showingResolved': 'Showing {shown} resolved requests',
   'queue.empty': 'No requests to show.',
 
   'filter.all': 'All open requests',
   'filter.unrated': 'Not rated yet',
   'filter.unassigned': 'No team yet',
+  'filter.resolved': 'Resolved',
   'filter.allNeeds': 'All needs',
   'filter.allTowns': 'All towns',
   'filter.search': 'Search',
@@ -89,7 +91,9 @@ export default {
   'review.title': 'Request {reference}',
   'review.details': 'Details',
   'review.history': 'History',
+  'review.back': 'Back to the queue',
   'review.markResolved': 'Mark resolved',
+  'review.confirmResolve': 'Mark {reference} as resolved? This cannot be undone.',
   'review.resolved': 'This request is resolved.',
 
   'triage.title': 'Rate and Assign',
@@ -103,6 +107,7 @@ export default {
 
   'photo.title': 'Photo',
   'photo.upload': 'Upload',
+  'photo.none': 'No photo was added.',
   'photo.notScored': 'The damage model has not scored this photo.',
   'photo.damage': 'Damage: {label} ({percent}% sure)',
 
