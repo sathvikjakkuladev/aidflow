@@ -1,0 +1,10 @@
+Flask
+pymongo
+mongomock
+python-dotenv
+pytest
+
+# Only needed to score photos with the CNN (see the README):
+# torch
+# torchvision
+# pillow

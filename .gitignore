@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Secrets and local data
+.env
+backend/uploads/
+
+# Model weights are too large for git (see README, "The damage model")
+*.pth
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
