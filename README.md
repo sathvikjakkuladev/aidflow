@@ -253,3 +253,4 @@ cd frontend && npm run format         # Prettier
 - If the backend restarts while you are using the in-memory database, your account is gone and you have to log in again.
 - The suggestion only knows English words.
 - Photo scoring has not been tested on this computer because we don't have the weights file here.
+# aidflow
