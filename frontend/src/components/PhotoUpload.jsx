@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box, Button, Flex, Heading, Image, Input, Text } from '@chakra-ui/react'
+import { Box, Flex, Heading, Image, Input, Text } from '@chakra-ui/react'
 import { photoUrl, uploadPhoto } from '../api'
 import { useSettings } from '../context/SettingsContext'
 import { useSave } from '../hooks/useSave'
@@ -62,9 +62,9 @@ export default function PhotoUpload({ request, canUpload, onSaved }) {
             p={1}
             onChange={(event) => setFile(event.target.files[0])}
           />
-          <Button onClick={handleUpload} isDisabled={!file || saving} flexShrink={0}>
+          <button type="button" className="btn" onClick={handleUpload} disabled={!file || saving}>
             {saving ? t('common.saving') : t('photo.upload')}
-          </Button>
+          </button>
         </Flex>
       )}
       <LoadingOrError error={error} />

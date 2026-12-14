@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Input, InputGroup, InputRightElement } from '@chakra-ui/react'
+import { Input, InputGroup, InputRightElement } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 
 // A password box with a Show / Hide button inside it. The Log In and Sign Up
@@ -19,9 +19,9 @@ export default function PasswordInput({ value, onChange, autoComplete }) {
         pr="90px"
       />
       <InputRightElement w="84px">
-        <Button size="xs" variant="outline" onClick={() => setVisible(!visible)}>
+        <button type="button" className="btn btn-tiny btn-outline" onClick={() => setVisible(!visible)}>
           {visible ? t('account.hide') : t('account.show')}
-        </Button>
+        </button>
       </InputRightElement>
     </InputGroup>
   )

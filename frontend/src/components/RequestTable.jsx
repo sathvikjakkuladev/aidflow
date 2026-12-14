@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { Button, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
+import { Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 import { waitingTime } from '../utils/format'
 import SeverityBadge from './SeverityBadge'
@@ -49,9 +49,13 @@ export default function RequestTable({ requests, emptyText }) {
               <Td isNumeric>{waitingTime(request.submitted_at)}</Td>
               <Td>{request.team_name || t('table.noTeam')}</Td>
               <Td>
-                <Button size="xs" onClick={() => navigate('/review/' + request.id)}>
+                <button
+                  type="button"
+                  className="btn btn-tiny"
+                  onClick={() => navigate('/review/' + request.id)}
+                >
                   {t('table.review')}
-                </Button>
+                </button>
               </Td>
             </Tr>
           ))}

@@ -1,4 +1,4 @@
-import { Button, Flex, Heading, SimpleGrid } from '@chakra-ui/react'
+import { Flex, Heading, SimpleGrid } from '@chakra-ui/react'
 import { getStats } from '../api'
 import InfoTable from '../components/InfoTable'
 import LoadingOrError from '../components/LoadingOrError'
@@ -32,9 +32,9 @@ export default function Operations() {
     <>
       <PageTitle>{t('operations.title')}</PageTitle>
       <Flex justify="center" mb={6}>
-        <Button variant="outline" onClick={reload}>
+        <button type="button" className="btn btn-outline" onClick={reload}>
           {t('common.refresh')}
-        </Button>
+        </button>
       </Flex>
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} mb={10}>
         <InfoTable title={t('operations.byStage')} rows={stageRows} />

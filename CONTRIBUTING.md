@@ -40,7 +40,7 @@ Some files are used by everyone, so both of us edit them:
 
 - `translations/en.js` and `translations/es.js`: add your new lines inside the section for your screen, not at the bottom. Two people adding to the bottom is a guaranteed conflict.
 - `api.js`: same idea, add to the section for your screen.
-- `theme.js`, `App.jsx`, `helpers.py`, `db.py`: keep changes small and make them their own pull request so they get merged fast.
+- `theme.js`, `buttons.css`, `App.jsx`, `helpers.py`, `db.py`: keep changes small and make them their own pull request so they get merged fast.
 - `package.json` and `requirements.txt`: say in the pull request if you added a library, so the other person knows to install it.
 
 ## 4. Keep branches short

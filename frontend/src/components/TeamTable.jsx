@@ -1,4 +1,4 @@
-import { Badge, Button, Flex, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
+import { Badge, Flex, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 
 // The list of teams with an Edit and a Remove button on each row.
@@ -36,12 +36,16 @@ export default function TeamTable({ teams, onEdit, onDelete }) {
               </Td>
               <Td>
                 <Flex gap={2}>
-                  <Button size="xs" onClick={() => onEdit(team)}>
+                  <button type="button" className="btn btn-tiny" onClick={() => onEdit(team)}>
                     {t('teams.edit')}
-                  </Button>
-                  <Button size="xs" variant="outline" colorScheme="red" onClick={() => onDelete(team)}>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-tiny btn-outline btn-danger"
+                    onClick={() => onDelete(team)}
+                  >
                     {t('teams.remove')}
-                  </Button>
+                  </button>
                 </Flex>
               </Td>
             </Tr>

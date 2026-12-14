@@ -1,0 +1,143 @@
+/* Styles for our plain <button> tags.
+
+   Every button gets the class "btn". Add more classes to change it:
+     btn-outline   white with an orange border (Cancel, Refresh)
+     btn-plain     no border at all (Settings, Log out)
+     btn-danger    red, for removing things (use together with btn-outline)
+     btn-small     shorter, for the nav bar
+     btn-tiny      shortest, for buttons inside tables
+
+   The colors are Chakra's theme colors, which it shares as CSS variables,
+   so the buttons match the inputs and checkboxes. */
+
+.btn {
+  height: 40px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--chakra-colors-orange-500);
+  border-radius: 6px;
+  background: var(--chakra-colors-orange-500);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--chakra-colors-orange-600);
+  background: var(--chakra-colors-orange-600);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--chakra-colors-orange-300);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+
+.btn-small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.btn-tiny {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* Kinds. They come after .btn so they win over its colors. */
+
+.btn-outline,
+.btn-plain {
+  background: transparent;
+  color: var(--chakra-colors-orange-600);
+}
+
+.btn-plain {
+  border-color: transparent;
+}
+
+.btn-outline:hover,
+.btn-plain:hover {
+  background: var(--chakra-colors-orange-50);
+}
+
+.btn-plain:hover {
+  border-color: transparent;
+}
+
+.btn-danger {
+  border-color: var(--chakra-colors-red-500);
+  color: var(--chakra-colors-red-600);
+}
+
+.btn-danger:hover {
+  border-color: var(--chakra-colors-red-600);
+  background: var(--chakra-colors-red-50);
+}
+
+/* A disabled button shouldn't change when the mouse is over it. */
+.btn:disabled:hover {
+  border-color: var(--chakra-colors-orange-500);
+  background: var(--chakra-colors-orange-500);
+}
+
+.btn-outline:disabled:hover {
+  background: transparent;
+}
+
+/* Dark mode. Chakra puts the class "chakra-ui-dark" on <body>. */
+
+.chakra-ui-dark .btn {
+  border-color: var(--chakra-colors-orange-200);
+  background: var(--chakra-colors-orange-200);
+  color: var(--chakra-colors-gray-800);
+}
+
+.chakra-ui-dark .btn:hover {
+  border-color: var(--chakra-colors-orange-300);
+  background: var(--chakra-colors-orange-300);
+}
+
+.chakra-ui-dark .btn-outline,
+.chakra-ui-dark .btn-plain {
+  background: transparent;
+  color: var(--chakra-colors-orange-200);
+}
+
+.chakra-ui-dark .btn-plain {
+  border-color: transparent;
+}
+
+.chakra-ui-dark .btn-outline:hover,
+.chakra-ui-dark .btn-plain:hover {
+  background: var(--chakra-colors-whiteAlpha-200);
+}
+
+.chakra-ui-dark .btn-plain:hover {
+  border-color: transparent;
+}
+
+.chakra-ui-dark .btn-danger {
+  border-color: var(--chakra-colors-red-300);
+  color: var(--chakra-colors-red-300);
+}
+
+.chakra-ui-dark .btn:disabled:hover {
+  border-color: var(--chakra-colors-orange-200);
+  background: var(--chakra-colors-orange-200);
+}
+
+.chakra-ui-dark .btn-outline:disabled:hover {
+  background: transparent;
+}

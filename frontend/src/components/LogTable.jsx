@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { Button, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
+import { Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 import { describeLog, formatDate } from '../utils/format'
 
@@ -26,9 +26,13 @@ export default function LogTable({ entries, showRequest }) {
               <Td>{formatDate(entry.at, settings.language)}</Td>
               {showRequest && (
                 <Td>
-                  <Button size="xs" variant="outline" onClick={() => navigate('/review/' + entry.request_id)}>
+                  <button
+                    type="button"
+                    className="btn btn-tiny btn-outline"
+                    onClick={() => navigate('/review/' + entry.request_id)}
+                  >
                     {entry.reference}
-                  </Button>
+                  </button>
                 </Td>
               )}
               <Td whiteSpace="normal">

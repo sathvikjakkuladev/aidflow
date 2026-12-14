@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Stack, Text } from '@chakra-ui/react'
+import { Box, Flex, Stack, Text } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 import LoadingOrError from './LoadingOrError'
 import PageTitle from './PageTitle'
@@ -22,13 +22,13 @@ export default function FormBox({ title, error, saving, saved, onSubmit, onCance
         {children}
         <LoadingOrError error={error} />
         <Flex justify="center" gap={3}>
-          <Button type="submit" isDisabled={saving}>
+          <button type="submit" className="btn" disabled={saving}>
             {saving ? t('common.saving') : t('common.submit')}
-          </Button>
+          </button>
           {onCancel && (
-            <Button variant="outline" onClick={onCancel}>
+            <button type="button" className="btn btn-outline" onClick={onCancel}>
               {t('common.cancel')}
-            </Button>
+            </button>
           )}
         </Flex>
         {saved && (

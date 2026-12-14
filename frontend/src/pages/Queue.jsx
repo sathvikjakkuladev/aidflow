@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Flex, Text } from '@chakra-ui/react'
+import { Flex, Text } from '@chakra-ui/react'
 import { getRequests } from '../api'
 import LoadingOrError from '../components/LoadingOrError'
 import PageTitle from '../components/PageTitle'
@@ -43,10 +43,12 @@ export default function Queue() {
     <>
       <PageTitle>{t('queue.title')}</PageTitle>
       <Flex justify="center" gap={3} mb={6}>
-        <Button onClick={() => setShowForm(true)}>{t('queue.logRequest')}</Button>
-        <Button variant="outline" onClick={reload}>
+        <button type="button" className="btn" onClick={() => setShowForm(true)}>
+          {t('queue.logRequest')}
+        </button>
+        <button type="button" className="btn btn-outline" onClick={reload}>
           {t('common.refresh')}
-        </Button>
+        </button>
       </Flex>
       <QueueFilters
         filters={filters}

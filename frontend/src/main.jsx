@@ -5,6 +5,7 @@ import { ChakraProvider } from '@chakra-ui/react'
 import App from './App'
 import { SettingsProvider } from './context/SettingsContext'
 import theme from './theme'
+import './buttons.css'
 
 // ChakraProvider gives every component the theme, SettingsProvider gives them
 // the user's settings, and BrowserRouter lets us have more than one page.

@@ -1,4 +1,4 @@
-import { Button, Flex, Input, Select } from '@chakra-ui/react'
+import { Flex, Input, Select } from '@chakra-ui/react'
 import { NEEDS } from '../constants'
 import { useSettings } from '../context/SettingsContext'
 
@@ -48,10 +48,12 @@ export default function QueueFilters({
         aria-label={t('filter.search')}
         w="200px"
       />
-      <Button type="submit">{t('filter.search')}</Button>
-      <Button variant="outline" onClick={onClear}>
+      <button type="submit" className="btn">
+        {t('filter.search')}
+      </button>
+      <button type="button" className="btn btn-outline" onClick={onClear}>
         {t('filter.clear')}
-      </Button>
+      </button>
     </Flex>
   )
 }

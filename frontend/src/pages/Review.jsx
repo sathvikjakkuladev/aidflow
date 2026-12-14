@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { Box, Button, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react'
+import { Box, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react'
 import { getRequest, getTeams, updateRequest } from '../api'
 import InfoTable from '../components/InfoTable'
 import LoadingOrError from '../components/LoadingOrError'
@@ -55,9 +55,9 @@ export default function Review() {
     <>
       <PageTitle>{t('review.title', { reference: request.reference })}</PageTitle>
       <Flex justify="center" mb={6}>
-        <Button variant="outline" onClick={() => navigate('/queue')}>
+        <button type="button" className="btn btn-outline" onClick={() => navigate('/queue')}>
           {t('review.back')}
-        </Button>
+        </button>
       </Flex>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10} mb={8}>
         <Box>
@@ -72,16 +72,22 @@ export default function Review() {
             <>
               <TriageForm request={request} teams={teams} onSaved={setRequest} />
               <Flex justify="center" gap={3}>
-                <Button
-                  variant="outline"
-                  isDisabled={saving || !request.team_id || request.stage === 'help_on_the_way'}
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  disabled={saving || !request.team_id || request.stage === 'help_on_the_way'}
                   onClick={() => changeStage('help_on_the_way')}
                 >
                   {t('stage.help_on_the_way')}
-                </Button>
-                <Button variant="outline" isDisabled={saving} onClick={() => changeStage('done')}>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  disabled={saving}
+                  onClick={() => changeStage('done')}
+                >
                   {t('review.markResolved')}
-                </Button>
+                </button>
               </Flex>
               <LoadingOrError error={stageError} />
             </>

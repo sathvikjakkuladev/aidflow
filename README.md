@@ -26,7 +26,7 @@ You have to log in first. After that there are four main screens.
 | Requirement | Where it is |
 | --- | --- |
 | Frontend in React | `frontend/` (React 18 with Vite) |
-| Chakra UI v2 | `@chakra-ui/react` version 2 in `frontend/package.json`. Our theme changes are in `frontend/src/theme.js`. |
+| Chakra UI v2 | `@chakra-ui/react` version 2 in `frontend/package.json`. We use it for the layout, inputs, dropdowns and tables. Our theme changes are in `frontend/src/theme.js`. |
 | Backend in Python with Flask | `backend/app.py` and the files in `backend/routes/` |
 | API requests with `useEffect` + `useState` + async | `frontend/src/hooks/useApi.js` loads data for every page. `frontend/src/api.js` has every `fetch` call. |
 | Working together without conflicts | `CONTRIBUTING.md`: one branch per feature, and each of us owns different files. |
@@ -172,7 +172,8 @@ frontend/src/
   main.jsx          wraps the app in ChakraProvider, SettingsProvider and the router
   App.jsx           the nav bar and which page goes with which URL
   api.js            every call to the backend
-  theme.js          our Chakra theme (Arial, orange buttons)
+  theme.js          our Chakra theme (Arial, orange accents)
+  buttons.css       the styles for our buttons
   constants.js      lists shared by several components
   context/
     SettingsContext.jsx   dark mode and language (useContext + localStorage)
@@ -194,6 +195,25 @@ We tried not to write anything twice:
 - **`LogTable`** is the history on the Review page and the decision log on Operations.
 - **`InfoTable`** is the details list on Review and all three count tables on Operations.
 - **`useApi`** means no page writes its own loading and error code. The Queue and Operations pages also use it to reload every 15 seconds, so two coordinators see each other's changes.
+
+### Buttons
+
+Every button is a plain HTML `<button>` tag, not a Chakra component. They are
+styled in `buttons.css` with a few classes:
+
+```jsx
+<button type="button" className="btn btn-outline" onClick={reload}>
+  Refresh
+</button>
+```
+
+`btn` is the orange button. Add `btn-outline` or `btn-plain` to change how it
+looks, `btn-small` or `btn-tiny` to change the size, and `btn-danger` for
+removing things. The colors come from Chakra's CSS variables, so the buttons
+match the rest of the app and switch with dark mode.
+
+Give a button `type="button"` unless it is the one that submits a form.
+Without it, a button inside a form submits the form when clicked.
 
 ### Settings
 

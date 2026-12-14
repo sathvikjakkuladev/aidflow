@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Box, Button, Container, Flex, Heading, Spacer, Text } from '@chakra-ui/react'
+import { Box, Container, Flex, Heading, Spacer, Text } from '@chakra-ui/react'
 import { useSettings } from '../context/SettingsContext'
 import SettingsPanel from './SettingsPanel'
 
@@ -27,26 +27,30 @@ export default function NavBar({ user, onLogout }) {
           <Spacer />
           {user &&
             PAGES.map((page) => (
-              <Button
+              <button
                 key={page.path}
-                size="sm"
-                variant={location.pathname === page.path ? 'solid' : 'outline'}
+                type="button"
+                className={location.pathname === page.path ? 'btn btn-small' : 'btn btn-small btn-outline'}
                 onClick={() => navigate(page.path)}
               >
                 {t(page.label)}
-              </Button>
+              </button>
             ))}
-          <Button size="sm" variant="ghost" onClick={() => setShowSettings(!showSettings)}>
+          <button
+            type="button"
+            className="btn btn-small btn-plain"
+            onClick={() => setShowSettings(!showSettings)}
+          >
             {t('nav.settings')}
-          </Button>
+          </button>
           {user && (
             <>
               <Text fontSize="sm" fontWeight="bold">
                 {user.username}
               </Text>
-              <Button size="sm" variant="ghost" onClick={onLogout}>
+              <button type="button" className="btn btn-small btn-plain" onClick={onLogout}>
                 {t('nav.logout')}
-              </Button>
+              </button>
             </>
           )}
         </Flex>

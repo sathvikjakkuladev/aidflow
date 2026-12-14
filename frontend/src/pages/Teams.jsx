@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Flex } from '@chakra-ui/react'
+import { Flex } from '@chakra-ui/react'
 import { deleteTeam, getTeams } from '../api'
 import LoadingOrError from '../components/LoadingOrError'
 import PageTitle from '../components/PageTitle'
@@ -48,7 +48,9 @@ export default function Teams() {
     <>
       <PageTitle>{t('teams.title')}</PageTitle>
       <Flex justify="center" mb={6}>
-        <Button onClick={() => setEditing('new')}>{t('teams.add')}</Button>
+        <button type="button" className="btn" onClick={() => setEditing('new')}>
+          {t('teams.add')}
+        </button>
       </Flex>
       <LoadingOrError loading={loading} error={error || deleteError} />
       {teams && <TeamTable teams={teams} onEdit={setEditing} onDelete={handleDelete} />}

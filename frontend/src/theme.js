@@ -1,7 +1,8 @@
 import { extendTheme } from '@chakra-ui/react'
 
-// Our changes to the default Chakra theme: Arial text, orange buttons, and
+// Our changes to the default Chakra theme: Arial text, orange accents, and
 // no gray text. Everything else (sizes, spacing, dark mode) is Chakra's own.
+// The buttons are plain <button> tags, styled in buttons.css.
 const fieldDefaults = { defaultProps: { focusBorderColor: 'orange.400' } }
 
 const theme = extendTheme({
@@ -15,10 +16,6 @@ const theme = extendTheme({
     colors: { 'chakra-border-color': { _light: 'gray.400', _dark: 'whiteAlpha.500' } },
   },
   components: {
-    Button: {
-      baseStyle: { textTransform: 'uppercase', letterSpacing: '0.5px' },
-      defaultProps: { colorScheme: 'orange' },
-    },
     Checkbox: { defaultProps: { colorScheme: 'orange' } },
     Input: fieldDefaults,
     Select: fieldDefaults,
