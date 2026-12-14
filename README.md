@@ -254,3 +254,4 @@ cd frontend && npm run format         # Prettier
 - The suggestion only knows English words.
 - Photo scoring has not been tested on this computer because we don't have the weights file here.
 # aidflow
+# aidflow
