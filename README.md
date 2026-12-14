@@ -1,6 +1,6 @@
 # AidFlow
 
-GitHub repo: _add the link here_
+GitHub repo: https://github.com/sathvikjakkuladev/aidflow
 
 AidFlow is a website for the people who coordinate volunteers after a disaster,
 like a flood. People call in asking for help, and a coordinator has to decide
